@@ -1,0 +1,15 @@
+name: Connector regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: javac SyncBridge.java SyncBridgeTest.java
+      - run: java SyncBridgeTest
